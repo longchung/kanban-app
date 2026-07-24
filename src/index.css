@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #121317;
+  --color-surface: #1b1d24;
+  --color-surface-raised: #23262f;
+  --color-surface-hover: #292c37;
+  --color-line: #2e313c;
+  --color-line-soft: #26282f;
+
+  --color-text-primary: #f2f1ed;
+  --color-text-secondary: #c7c9d3;
+  --color-text-muted: #8d90a0;
+  --color-text-faint: #626572;
+
+  --color-violet: #7c6cf6;
+  --color-violet-soft: #7c6cf61a;
+  --color-amber: #f5a623;
+  --color-amber-soft: #f5a6231a;
+  --color-teal: #34d399;
+  --color-teal-soft: #34d3991a;
+  --color-rose: #fb6b6b;
+  --color-rose-soft: #fb6b6b1a;
+  --color-sky: #5eb1f6;
+  --color-sky-soft: #5eb1f61a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(124, 108, 246, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(94, 177, 246, 0.06), transparent 45%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.28s ease both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.16s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
